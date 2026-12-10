@@ -1,56 +1,73 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vraj Bhavesh Khatri | Computer Engineering at Waterloo</title>
 <meta name="description" content="First-year Computer Engineering student at the University of Waterloo, available for Summer 2027 co-op.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⚡%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23191d20'/%3E%3Ctext x='11' y='42' font-family='sans-serif' font-size='27' fill='%23e9e8e3'%3EVK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<script>try{var t=localStorage.getItem('t2');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
 </head>
 <body>
-<canvas id="bg" aria-hidden="true"></canvas>
-<div class="pb"></div>
-
-<nav>
-  <a class="logo" href="#home" aria-label="Home">VK</a>
-  <div class="links"><a href="#about">About</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#awards">Awards</a><a href="#contact">Contact</a></div>
-  <button id="tg" role="switch" aria-checked="false" aria-label="Dark mode"><span></span></button>
+<a class="skip" href="#about">Skip animation to portfolio</a>
+<nav aria-label="Main navigation">
+  <a class="logo" href="#home" aria-label="Home">VK<span>.</span></a>
+  <div class="links"><a href="#about">About</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#awards">Awards</a></div>
+  <a class="contact-link" href="#contact">Contact <span aria-hidden="true">↗</span></a>
 </nav>
-
-<header id="home" class="hero">
-  <div>
-    <p class="pill"><i></i>Available for Summer 2027 co-op</p>
-    <h1 data-split>Vraj Bhavesh Khatri</h1>
-    <p class="role"><span id="type"></span></p>
-    <p class="lead">First-year Computer Engineering student at the University of Waterloo. I like maths, building things and a bit of competition.</p>
-    <p class="soc"><a class="lnk" href="https://github.com/vrajkhatri05-pixel" target="_blank" rel="noopener">GitHub</a><a class="lnk" href="https://www.linkedin.com/in/vraj-bhavesh-khatri-b8405b373" target="_blank" rel="noopener">LinkedIn</a><a class="lnk" href="mailto:vbkhatri@uwaterloo.ca">Email</a></p>
+<div id="scene" aria-hidden="true">
+  <div class="fallback-drone">
+  <svg viewBox="0 0 900 510" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="metal" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#7e8386"/><stop offset=".45" stop-color="#41484c"/><stop offset="1" stop-color="#161a1d"/></linearGradient><linearGradient id="arm"><stop stop-color="#20282b"/><stop offset=".55" stop-color="#5e666a"/><stop offset="1" stop-color="#252b2e"/></linearGradient><radialGradient id="lens"><stop stop-color="#647e86"/><stop offset=".35" stop-color="#192b37"/><stop offset=".75" stop-color="#10151a"/><stop offset="1" stop-color="#4d565a"/></radialGradient></defs>
+    <g stroke="#899194" stroke-opacity=".38" stroke-width="1"><path d="M400 223 165 110 145 140 382 274Z M500 223 735 110 755 140 518 274Z M385 270 110 363 135 397 420 310Z M515 270 790 363 765 397 480 310Z" fill="url(#arm)"/>
+    <path d="M370 185 430 153 489 155 531 185 562 263 522 329 378 329 338 263Z" fill="url(#metal)"/>
+    <path d="M370 185 430 153 489 155 531 185 508 232 392 232Z" fill="#666e71" opacity=".42"/>
+    <path d="M380 329 392 354 508 354 522 329" fill="#23282b"/>
+    <rect x="412" y="313" width="76" height="75" rx="16" fill="#242a2e"/><circle cx="450" cy="351" r="27" fill="url(#lens)"/><circle cx="450" cy="351" r="15" fill="#0b141c"/></g>
+    <g fill="#252b2e" stroke="#737c80" stroke-width="1.5">
+      <g transform="translate(155 126)"><ellipse rx="30" ry="20"/><path d="M-29 0v24q29 23 58 0V0" fill="url(#metal)"/><ellipse rx="30" ry="20"/><path d="M-29 17q29 22 58 0" stroke="#bd9167" stroke-width="3"/><path d="M-105 -4Q-45 -18 0 -2Q45 14 105 4Q50 21 0 5Q-55 -10 -105 -4" fill="#72797c"/></g>
+      <g transform="translate(745 126)"><ellipse rx="30" ry="20"/><path d="M-29 0v24q29 23 58 0V0" fill="url(#metal)"/><ellipse rx="30" ry="20"/><path d="M-29 17q29 22 58 0" stroke="#bd9167" stroke-width="3"/><path d="M-105 -4Q-45 -18 0 -2Q45 14 105 4Q50 21 0 5Q-55 -10 -105 -4" fill="#72797c"/></g>
+      <g transform="translate(120 374)"><ellipse rx="35" ry="23"/><path d="M-34 0v28q34 25 68 0V0" fill="url(#metal)"/><ellipse rx="35" ry="23"/><path d="M-34 20q34 24 68 0" stroke="#bd9167" stroke-width="3"/><path d="M-115 -4Q-50 -20 0 -2Q50 15 115 4Q55 24 0 5Q-60 -10 -115 -4" fill="#72797c"/></g>
+      <g transform="translate(780 374)"><ellipse rx="35" ry="23"/><path d="M-34 0v28q34 25 68 0V0" fill="url(#metal)"/><ellipse rx="35" ry="23"/><path d="M-34 20q34 24 68 0" stroke="#bd9167" stroke-width="3"/><path d="M-115 -4Q-50 -20 0 -2Q50 15 115 4Q55 24 0 5Q-60 -10 -115 -4" fill="#72797c"/></g>
+    </g>
+  </svg></div>
+  <div class="fallback-chip"></div>
+  <canvas id="hardware"></canvas>
+</div>
+<div class="page-progress" aria-hidden="true"><i></i></div>
+<header id="home" class="journey">
+  <div class="viewport">
+    <div class="intro">
+      <p class="eyebrow">COMPUTER ENGINEERING / WATERLOO</p>
+      <h1>Vraj Khatri<span>.</span></h1>
+      <p>Curious about what happens beneath the surface of technology.</p>
+      <p class="availability"><i></i> Available for Summer 2027 co-op</p>
+    </div>
+    <div class="scene-caption"><span id="scene-stage">01 / THE SYSTEM</span><span class="scene-line"></span><span>Scroll to explore ↓</span></div>
+    <div class="core-copy"><p class="eyebrow">02 / THE CORE</p><h2>Under the surface.</h2><p>Hardware, software and the things I build with them.</p><a href="#about">Explore my work ↓</a></div>
+    <a class="skip-scene" href="#about">Skip intro ↗</a>
   </div>
-  <div class="cpuwrap" aria-hidden="true"><span class="orbit"></span><span class="orbit o2"></span><div class="cpu">VK<i></i><i></i><i></i></div></div>
 </header>
 
-<div class="mq"><div><span>Computer Engineering</span><span>Artificial Intelligence</span><span>Machine Learning</span><span>Data Science</span><span>Embedded Systems</span><span>Game Development</span><span>Mental Math</span><span>Debate</span></div></div>
-<div class="mq bin"><div><span>01010110 01010010 01000001 01001010</span><span>01001011 01001000 01000001 01010100 01010010 01001001</span><span>01010111 01000001 01010100 01000101 01010010 01001100 01001111 01001111</span></div></div>
-
-<main>
-<section id="about" class="chip">
-  <h2>About me</h2>
+<main id="portfolio">
+<section id="about" class="chip"><p class="section-index">01 / ABOUT</p>
+<h2>About me</h2>
   <p class="big rv">I graduated first in my class from the International English School of Abidjan, Ivory Coast, then started Computer Engineering at Waterloo. This summer of 2027 I want to spend on a co-op where I can build real things and learn from a team.</p>
   <div class="stats">
-    <div class="box rv"><b class="num" data-n="95" data-s="%">0</b><span>High school marks</span></div>
-    <div class="box rv"><b class="num" data-n="6" data-s=" A*">0</b><span>At Cambridge IGCSE, plus 1 A</span></div>
-    <div class="box rv"><b class="num" data-n="10" data-s=" yrs">0</b><span>Top of class award, Grade 3 to 12</span></div>
-    <div class="box rv"><b class="num" data-n="4">0</b><span>Languages spoken</span></div>
+    <div class="box rv"><b class="num">95%</b><span>High school marks</span></div>
+    <div class="box rv"><b class="num">6 A*</b><span>At Cambridge IGCSE, plus 1 A</span></div>
+    <div class="box rv"><b class="num">10 yrs</b><span>Top of class award, Grade 3 to 12</span></div>
+    <div class="box rv"><b class="num">4</b><span>Languages spoken</span></div>
   </div>
   <div class="chips rv"><span style="--i:0">English</span><span style="--i:1">French</span><span style="--i:2">Gujarati</span><span style="--i:3">Hindi</span></div>
 </section>
 
-<section id="education" class="chip">
-  <h2>Education</h2>
+<section id="education" class="chip"><p class="section-index">02 / EDUCATION</p>
+<h2>Education</h2>
   <div class="tl">
     <article class="box rv"><h3>University of Waterloo</h3><p class="meta">Computer Engineering, first year</p><p>Available for a Summer 2027 co-op term.</p></article>
     <article class="box rv"><h3>Brown University, Pre-College</h3><p class="meta">2025, online, one month</p><p>AI, Data Science and Machine Learning, with one-on-one lessons that built practical AI development skills.</p></article>
@@ -65,8 +82,8 @@
   </div>
 </section>
 
-<section id="experience" class="chip">
-  <h2>Experience</h2>
+<section id="experience" class="chip"><p class="section-index">03 / EXPERIENCE</p>
+<h2>Experience</h2>
   <div class="grid2">
     <article class="box tilt rv"><span class="tag">1 month internship</span><h3>MTN</h3><p class="meta">Telecommunications and fintech company</p>
       <ul><li>Manipulated and filtered data in spreadsheets.</li><li>Documented a summary of the departments in MTN fintech.</li><li>Built a presentation on the product and service life cycle for fintech companies.</li></ul></article>
@@ -75,16 +92,16 @@
   </div>
 </section>
 
-<section id="projects" class="chip">
-  <h2>Projects</h2>
+<section id="projects" class="chip"><p class="section-index">04 / PROJECTS</p>
+<h2>Projects</h2>
   <div class="grid2">
     <article class="box tilt rv"><span class="tag">ECE 198, team GMI</span><h3>Healthcare Wristband</h3><p>A wristband that tracks patients' physical rehabilitation exercises. It counts reps and range of motion, measures heart rate and SpO2, and flashes a STOP light if a patient is overdoing it. A laptop app runs the prescribed session, logs everything to a database and shows a live dashboard. Paired with a computer-vision coach, it forms a full exercise coach for CCCARE.</p><p><b>My part:</b> the bicep-curl rep counter and the JSON data logger.</p><p class="tags"><span>ESP32</span><span>Arduino</span><span>Python</span><span>MMA7361</span><span>MAX30102</span><span>REST API</span></p><a class="lnk" href="https://github.com/ethereality-v/healthcare_wristband" target="_blank" rel="noopener">View on GitHub</a></article>
     <article class="box tilt rv"><span class="tag">Game jam</span><h3>Butt Bounce: Rooftop Rush</h3><p>A goofy 3D platformer where you charge your bounce, launch across rooftops, dodge hazards and collect coins. How far can you get without falling? Built during a game jam with Eknoor Wadhwa.</p><p class="tags"><span>Godot</span><span>3D game</span><span>itch.io</span></p><a class="lnk" href="https://spidervraj.itch.io/butt-bounce-rooftop-rush" target="_blank" rel="noopener">Play on itch.io</a></article>
   </div>
 </section>
 
-<section id="certs" class="chip">
-  <h2>Certifications</h2>
+<section id="certs" class="chip"><p class="section-index">05 / CERTS</p>
+<h2>Certifications</h2>
   <div class="grid3">
     <article class="box rv"><span class="tag">2023</span><h3>Harvard HMCSF Young Leadership Program</h3><p>Completed the Harvard leadership program.</p></article>
     <article class="box rv"><span class="tag">2025</span><h3>Brown University Pre-College</h3><p>AI, Data Science and Machine Learning.</p></article>
@@ -92,28 +109,28 @@
   </div>
 </section>
 
-<section id="awards" class="chip">
-  <h2>Awards and activities</h2>
+<section id="awards" class="chip"><p class="section-index">06 / AWARDS</p>
+<h2>Awards and activities</h2>
   <ul class="aws">
-    <li class="aw rv"><i>🥈</i><div><b>1st runner-up</b><span>UCMAS International, Malaysia (mental math)</span></div></li>
-    <li class="aw rv"><i>🥈</i><div><b>2nd place</b><span>UCMAS National competition</span></div></li>
-    <li class="aw rv"><i>🥇</i><div><b>Ranked 1st</b><span>Entire senior high school</span></div></li>
-    <li class="aw rv"><i>🎓</i><div><b>Top of class</b><span>Every year, Grade 3 to 12</span></div></li>
-    <li class="aw rv"><i>💰</i><div><b>Scholarships</b><span>Awarded in every high school grade</span></div></li>
-    <li class="aw rv"><i>🎤</i><div><b>Debate</b><span>1st in 2023, 2nd in 2024 and 2025</span></div></li>
-    <li class="aw rv"><i>🌍</i><div><b>Best MUN delegate</b><span>2023</span></div></li>
-    <li class="aw rv"><i>📝</i><div><b>Best MUN position paper</b><span>2021</span></div></li>
-    <li class="aw rv"><i>🧪</i><div><b>Best science experiment</b><span>Mad Scientist Fair, 2021</span></div></li>
-    <li class="aw rv"><i>🔤</i><div><b>Spelling Bee winner</b><span>For my house, 3 years running (2017 to 2020)</span></div></li>
-    <li class="aw rv"><i>🏅</i><div><b>Gold level of Merit</b><span>Quiz competition, Indian community of Ivory Coast, 2018</span></div></li>
-    <li class="aw rv"><i>📐</i><div><b>Olympiads</b><span>Mathematics, Science and English, 2018</span></div></li>
-    <li class="aw rv"><i>🧩</i><div><b>Rubik's cube</b><span>WCA competition, Ivory Coast, 2025</span></div></li>
-    <li class="aw rv"><i>💃</i><div><b>Dance performances</b><span>DEM LG, 2018 and 2019</span></div></li>
+    <li class="aw rv"><div><b>1st runner-up</b><span>UCMAS International, Malaysia (mental math)</span></div></li>
+    <li class="aw rv"><div><b>2nd place</b><span>UCMAS National competition</span></div></li>
+    <li class="aw rv"><div><b>Ranked 1st</b><span>Entire senior high school</span></div></li>
+    <li class="aw rv"><div><b>Top of class</b><span>Every year, Grade 3 to 12</span></div></li>
+    <li class="aw rv"><div><b>Scholarships</b><span>Awarded in every high school grade</span></div></li>
+    <li class="aw rv"><div><b>Debate</b><span>1st in 2023, 2nd in 2024 and 2025</span></div></li>
+    <li class="aw rv"><div><b>Best MUN delegate</b><span>2023</span></div></li>
+    <li class="aw rv"><div><b>Best MUN position paper</b><span>2021</span></div></li>
+    <li class="aw rv"><div><b>Best science experiment</b><span>Mad Scientist Fair, 2021</span></div></li>
+    <li class="aw rv"><div><b>Spelling Bee winner</b><span>For my house, 3 years running (2017 to 2020)</span></div></li>
+    <li class="aw rv"><div><b>Gold level of Merit</b><span>Quiz competition, Indian community of Ivory Coast, 2018</span></div></li>
+    <li class="aw rv"><div><b>Olympiads</b><span>Mathematics, Science and English, 2018</span></div></li>
+    <li class="aw rv"><div><b>Rubik's cube</b><span>WCA competition, Ivory Coast, 2025</span></div></li>
+    <li class="aw rv"><div><b>Dance performances</b><span>DEM LG, 2018 and 2019</span></div></li>
   </ul>
 </section>
 
-<section id="contact" class="chip">
-  <h2>Let's talk co-op</h2>
+<section id="contact" class="chip"><p class="section-index">07 / CONTACT</p>
+<h2>Let's talk co-op</h2>
   <p class="big rv">I'm looking for a Summer 2027 co-op. The best way to reach me is email.</p>
   <div class="rows">
     <a class="row rv" href="mailto:vbkhatri@uwaterloo.ca"><span>Waterloo email</span><b>vbkhatri@uwaterloo.ca</b></a>
@@ -125,6 +142,6 @@
 </main>
 
 <footer>© 2026 Vraj Bhavesh Khatri. Built in Waterloo.</footer>
-<script src="script.js"></script>
+<script src="script.js" type="module"></script>
 </body>
 </html>
