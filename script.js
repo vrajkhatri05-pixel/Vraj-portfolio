@@ -79,28 +79,104 @@ try {
    const vent=box(chassis,black,.018,.06,.085,side*.794,-.185,-.48+i*.115);vent.rotation.x=-.15;
  }
  const shell=new T.Group();drone.add(shell);
- loft(shell,graphite,[ring(.035,.99,1.01),ring(.10,1.045,1.02),ring(.26,1.04,1.025),ring(.39,.99,.99,-.015),ring(.52,.85,.90,-.055),ring(.59,.68,.78,-.085),ring(.62,.58,.72,-.085)]);
- loft(shell,dark,[ring(.027,.975,.997),ring(.055,1.018,1.012),ring(.075,1.02,1.014)]);
- // Fine top accent, sculpted panel and inset forward-facing optical windows.
- const crown=[[-.33,-.79],[.33,-.79],[.48,-.52],[.40,.34],[.25,.58],[-.25,.58],[-.40,.34],[-.48,-.52]];
- plate(shell,graphite,crown,.012,.609,.012);
- // Narrow seams and inset black forward fascia, as in a studio product render.
- const face=new T.Group();face.position.set(0,.235,1.133);shell.add(face);
+ // Continuous sculpted lid: longitudinal silhouette + curved transverse sections.
+ // This is visual mesh geometry, not a mechanical design.
+ const stations=[
+   {z:-1.15,w:.39,edge:.115,top:.35},
+   {z:-1.08,w:.54,edge:.10,top:.43},
+   {z:-.88,w:.66,edge:.087,top:.54},
+   {z:-.55,w:.76,edge:.082,top:.61},
+   {z:-.14,w:.82,edge:.085,top:.635},
+   {z:.28,w:.835,edge:.09,top:.62},
+   {z:.57,w:.82,edge:.105,top:.575},
+   {z:.79,w:.76,edge:.135,top:.515},
+   {z:.98,w:.65,edge:.18,top:.45},
+   {z:1.12,w:.52,edge:.225,top:.395}
+ ];
+ const N=72,M=64;
+ function sectionAt(t){
+   const z=T.MathUtils.lerp(stations[0].z,stations[stations.length-1].z,t);
+   let j=0;while(j<stations.length-2&&stations[j+1].z<z)j++;
+   const a=stations[j],b=stations[j+1],l=stations[Math.max(0,j-1)],r=stations[Math.min(stations.length-1,j+2)];
+   const h=b.z-a.z,u=(z-a.z)/h;
+   const curve=k=>{
+     const da=(b[k]-l[k])/(b.z-l.z),db=(r[k]-a[k])/(r.z-a.z);
+     const v=(2*u*u*u-3*u*u+1)*a[k]+(u*u*u-2*u*u+u)*h*da+(-2*u*u*u+3*u*u)*b[k]+(u*u*u-u*u)*h*db;
+     return T.MathUtils.clamp(v,Math.min(a[k],b[k]),Math.max(a[k],b[k]));
+   };
+   return {z,w:curve('w'),edge:curve('edge'),top:curve('top')};
+ }
+ function lidPoint(t,u,inner=false){
+   const a=sectionAt(t),v=Math.abs(u);
+   // A broad satin crown flows through a rounded shoulder into the side wall.
+   const shoulder=Math.pow(Math.max(0,1-Math.pow(v,3.25)),.62);
+   const crown=a.edge+(a.top-a.edge)*shoulder;
+   const z=a.z-.11*Math.pow(t,9)*v*v+.07*Math.pow(1-t,9)*v*v;
+   return new T.Vector3(u*a.w*(inner?.965:1),crown-(inner?.035:0),z);
+ }
+ function skin(inner){
+   const verts=[],idx=[];
+   for(let j=0;j<=N;j++)for(let i=0;i<=M;i++){const v=lidPoint(j/N,2*i/M-1,inner);verts.push(v.x,v.y,v.z)}
+   for(let j=0;j<N;j++)for(let i=0;i<M;i++){
+     const a=j*(M+1)+i,b=a+1,c=a+M+1,d=c+1;
+     if(inner)idx.push(a,b,c,b,d,c);else idx.push(a,c,b,b,c,d);
+   }
+   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(verts,3));g.setIndex(idx);g.computeVertexNormals();g.computeBoundingSphere();return g;
+ }
+ const lidMaterial=new T.MeshPhysicalMaterial({color:0x626970,metalness:.38,roughness:.37,clearcoat:.24,clearcoatRoughness:.32});
+ const innerMaterial=mat(0x282e33,.18,.62);
+ mesh(skin(false),lidMaterial,shell);mesh(skin(true),innerMaterial,shell);
+ // Close the edges with a separate rounded-looking dark return flange, leaving the underside visibly hollow.
+ const rimVerts=[],rimIdx=[];
+ function rimStrip(points){
+   const base=rimVerts.length/3;
+   for(const [t,u] of points){for(const inner of [false,true]){const v=lidPoint(t,u,inner);rimVerts.push(v.x,v.y,v.z)}}
+   for(let i=0;i<points.length-1;i++){const a=base+i*2;rimIdx.push(a,a+1,a+2,a+1,a+3,a+2)}
+ }
+ rimStrip(Array.from({length:N+1},(_,i)=>[i/N,-1]));
+ rimStrip(Array.from({length:N+1},(_,i)=>[i/N,1]));
+ rimStrip(Array.from({length:M+1},(_,i)=>[0,2*i/M-1]));
+ rimStrip(Array.from({length:M+1},(_,i)=>[1,2*i/M-1]));
+ const rimGeo=new T.BufferGeometry();rimGeo.setAttribute('position',new T.Float32BufferAttribute(rimVerts,3));rimGeo.setIndex(rimIdx);rimGeo.computeVertexNormals();
+ const rimMat=mat(0x262d32,.28,.55);rimMat.side=T.DoubleSide;mesh(rimGeo,rimMat,shell);
+ function surfaceLine(points,material,radius=.006){
+   const path=new T.CatmullRomCurve3(points);
+   return mesh(new T.TubeGeometry(path,Math.max(16,points.length*3),radius,6,false),material,shell);
+ }
+ // Thin inset-like shoulder seams follow the actual crown rather than floating over a flat plate.
+ const seamMat=mat(0x252a2e,.22,.53);
+ for(const side of [-1,1]){
+   const pts=Array.from({length:37},(_,i)=>{
+     const t=.095+.76*i/36,u=side*(.64+.10*Math.sin(Math.PI*i/36));const v=lidPoint(t,u);v.y+=.002;return v;
+   });
+   surfaceLine(pts,seamMat,.0045);
+   const highlight=pts.map(v=>v.clone().add(new T.Vector3(side*.012,.001,0)));
+   surfaceLine(highlight,satin,.0024);
+   // Small surface-following vents on each shoulder, recessed dark appearance.
+   for(let i=0;i<5;i++){
+     const t=.67+i*.022;
+     const pts=Array.from({length:8},(_,k)=>{const v=lidPoint(t+.007*k/7,side*(.79+.095*k/7));v.y+=.0015;return v});
+     surfaceLine(pts,seamMat,.009);
+   }
+   // Tiny fastener recess details, placed on the shell surface.
+   for(const t of [.20,.81]){
+     const v=lidPoint(t,side*.54);const screw=cylinder(shell,seamMat,.022,.022,.004,v.x,v.y+.003,v.z,24);
+     box(shell,satin,.024,.003,.004,v.x,v.y+.006,v.z);
+   }
+ }
+ // The nose fascia is part of the lower assembly; only the curved lid lifts away.
+ const face=new T.Group();face.position.set(0,.235,1.119);chassis.add(face);
  const fasciaShape=[[-.56,-.12],[.56,-.12],[.64,-.055],[.64,.075],[.53,.145],[-.53,.145],[-.64,.075],[-.64,-.055]];
  const faceShape=new T.Shape();fasciaShape.forEach(([x,y],i)=>i?faceShape.lineTo(x,y):faceShape.moveTo(x,y));faceShape.closePath();
  mesh(new T.ExtrudeGeometry(faceShape,{depth:.026,bevelEnabled:true,bevelSize:.028,bevelThickness:.015,bevelSegments:3,steps:1}),noseBlack,face);
- box(face,dark,.53,.124,.024,0,.008,.047);
- box(shell,black,.23,.012,.040,0,.632,.34);box(shell,led,.14,.013,.018,0,.637,.34);
- for(const side of [-1,1]){
-   const strip=box(shell,satin,.012,.014,.52,side*.41,.586,-.02);strip.rotation.z=side*.38;
-   for(let j=0;j<4;j++){const slit=box(shell,noseBlack,.022,.07,.055,side*(.645+j*.026),.397-j*.026,.69);slit.rotation.z=side*.5;}
- }
+ const centerFace=box(face,dark,.53,.124,.024,0,.008,.047);
  for(const sign of [-1,1]){
-   for(let i=0;i<5;i++)box(shell,black,.020,.012,.11,sign*(.22+i*.033),.628,-.46);
-   const sensor=mesh(new T.SphereGeometry(.12,24,16),black,shell,sign*.437,.244,1.185);sensor.scale.set(1,.62,.28);
-   const pupil=mesh(new T.SphereGeometry(.073,24,16),glass,shell,sign*.437,.244,1.214);pupil.scale.set(1,.82,.32);
-   box(shell,dark,.13,.025,.032,sign*.43,.36,1.01);
+   const sensor=mesh(new T.SphereGeometry(.12,32,20),black,chassis,sign*.437,.244,1.185);sensor.scale.set(1,.68,.28);
+   const pupil=mesh(new T.SphereGeometry(.073,32,20),glass,chassis,sign*.437,.244,1.214);pupil.scale.set(1,.82,.32);
  }
+ const status=lidPoint(.56,0);
+ box(shell,black,.20,.007,.034,status.x,status.y+.004,status.z);
+ box(shell,led,.125,.008,.015,status.x,status.y+.008,status.z);
  // Decorative screw-head detail on the underside.
  for(const x of [-.48,.48])for(const z of [-.75,.67]){
    cylinder(chassis,silver,.026,.026,.009,x,-.39,z,16);
