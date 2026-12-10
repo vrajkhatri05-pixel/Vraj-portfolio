@@ -56,3 +56,8 @@ main{margin-top:-70svh;}
 @media(min-width:550px) and (max-width:979px){
   #projects .project-heading:has(.project-award){grid-template-columns:minmax(0,1fr) minmax(190px,40%);padding-right:14px}
 }
+
+/* Distinct, genuine serif italics for the introductory proverb only. */
+.intro > p.intro-quote{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;font-size:clamp(15px,1.4vw,19px);line-height:1.5;letter-spacing:.005em}
+.intro > p.intro-quote em{font-family:inherit;font-style:italic;font-weight:inherit}
+@media(max-width:730px){.intro > p.intro-quote{max-width:min(100%,360px);font-size:15px}}
