@@ -23,3 +23,7 @@ main{margin-top:-70svh;}
 .project-heading .project-award span{font-size:10px;max-width:175px}
 .project-heading .project-award .certificate-link{justify-self:start;font-size:11px;margin-top:2px;line-height:1.4}
 @media(max-width:450px){.project-heading h3{flex-basis:100%}.project-heading .project-award{flex-basis:auto}}
+
+/* Fit the five academic and personal highlights without squeezing mobile screens. */
+@media(min-width: 1000px){.stats{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:731px) and (max-width:999px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
