@@ -14,3 +14,12 @@ main{margin-top:-70svh;}
 .project-award{display:grid;gap:2px;border-left:2px solid var(--accent);padding:7px 12px;margin:12px 0 15px;background:#ffffff07;}
 .project-award strong{font-size:14px;font-weight:600;color:var(--accent);}
 .project-award span{font-size:12px;color:var(--muted);}
+
+/* Compact award aligned to the right of the project title. */
+.project-heading{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:10px 14px;margin:0 0 12px}
+.project-heading h3{flex:1 1 175px;min-width:0;margin:0;line-height:1.4}
+.project-heading .project-award{flex:0 1 auto;min-width:0;max-width:100%;margin:0;padding:6px 10px;gap:2px;line-height:1.45}
+.project-heading .project-award strong{font-size:12px;white-space:nowrap}
+.project-heading .project-award span{font-size:10px;max-width:175px}
+.project-heading .project-award .certificate-link{justify-self:start;font-size:11px;margin-top:2px;line-height:1.4}
+@media(max-width:450px){.project-heading h3{flex-basis:100%}.project-heading .project-award{flex-basis:auto}}
