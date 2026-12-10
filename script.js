@@ -24,8 +24,8 @@ document.addEventListener('visibilitychange',()=>{visible=!document.hidden;if(vi
 try {
  const T=await import('https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js');
  const renderer=new T.WebGLRenderer({canvas:document.querySelector('#hardware'),antialias:true,alpha:false,powerPreference:'high-performance'});
- renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
- const scene=new T.Scene();scene.background=new T.Color(0x101519);scene.fog=new T.FogExp2(0x101519,.035);
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+ const scene=new T.Scene();scene.background=new T.Color(0x10181d);scene.fog=new T.FogExp2(0x10181d,.025);
  const camera=new T.PerspectiveCamera(39,1,.008,70);
  scene.add(new T.HemisphereLight(0xe6edf4,0x303035,1.25));
  // Studio reflection map: broad softboxes reflected in the model's metallic surfaces.
@@ -37,12 +37,14 @@ try {
  const envTexture=new T.CanvasTexture(envCanvas);envTexture.colorSpace=T.SRGBColorSpace;envTexture.mapping=T.EquirectangularReflectionMapping;
  const pmrem=new T.PMREMGenerator(renderer);const studioEnv=pmrem.fromEquirectangular(envTexture);scene.environment=studioEnv.texture;envTexture.dispose();pmrem.dispose();
  function light(color,intensity,x,y,z){const l=new T.DirectionalLight(color,intensity);l.position.set(x,y,z);scene.add(l)}
- light(0xfff2de,3.1,4,7,5);light(0xc5d9f1,2.8,-5,3,-4);light(0xe6b27b,1.3,2,1,-6);
+ light(0xe9eef7,2.7,-3,6,4);light(0xc2d4df,2.4,5,3,-4);light(0xe8c3a0,1.05,-5,1,1);light(0xa6bac7,.65,0,-1,5);
  const mat=(color,metalness=.25,roughness=.48)=>new T.MeshStandardMaterial({color,metalness,roughness});
- const graphite=new T.MeshPhysicalMaterial({color:0x545a60,metalness:.42,roughness:.39,clearcoat:.24,clearcoatRoughness:.36}), dark=mat(0x242a2e,.28,.52), rubber=mat(0x111416,.06,.82), silver=mat(0x92999d,.86,.28), gold=mat(0xb58b55,.72,.38), pcb=mat(0x263b35,.18,.58), black=mat(0x15191b,.36,.42), silicon=mat(0x383b3d,.56,.51);
- const led=new T.MeshStandardMaterial({color:0xb4ccac,emissive:0x83b97e,emissiveIntensity:.65,metalness:.2,roughness:.35});
- const glass=new T.MeshPhysicalMaterial({color:0x263e4a,metalness:.65,roughness:.13,clearcoat:1,clearcoatRoughness:.08});
+ const graphite=new T.MeshPhysicalMaterial({color:0x565b62,metalness:.42,roughness:.40,clearcoat:.18,clearcoatRoughness:.33}), dark=mat(0x25292d,.22,.57), rubber=mat(0x121619,.06,.82), silver=mat(0x969da4,.76,.32), gold=mat(0xb58b55,.72,.38), pcb=mat(0x263b35,.18,.58), black=mat(0x15191b,.36,.42), silicon=mat(0x383b3d,.56,.51);
+ const led=new T.MeshStandardMaterial({color:0xc6e6ac,emissive:0x83bc63,emissiveIntensity:1.0,metalness:.2,roughness:.35});
+ const glass=new T.MeshPhysicalMaterial({color:0x15382f,metalness:.48,roughness:.10,clearcoat:1,clearcoatRoughness:.055});
  const drone=new T.Group();scene.add(drone);
+ const noseBlack=mat(0x181d21,.25,.46), armMetal=mat(0x34393e,.30,.51), satin=mat(0x767d84,.52,.42);
+ const amberTip=mat(0xc08b59,.36,.49);
  function mesh(g,m,parent,x=0,y=0,z=0){const o=new T.Mesh(g,m);o.position.set(x,y,z);parent.add(o);return o}
  function box(parent,m,w,h,d,x=0,y=0,z=0){return mesh(new T.BoxGeometry(w,h,d),m,parent,x,y,z)}
  function cylinder(parent,m,r1,r2,h,x=0,y=0,z=0,n=36){return mesh(new T.CylinderGeometry(r1,r2,h,n),m,parent,x,y,z)}
@@ -67,7 +69,7 @@ try {
    const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(verts,3));g.setIndex(indices);g.computeVertexNormals();g.computeBoundingSphere();
    return mesh(g,material,parent);
  }
- const outline=[[-.43,-1.15],[.43,-1.15],[.65,-1.02],[.76,-.78],[.83,-.34],[.84,.32],[.73,.76],[.49,1.13],[-.49,1.13],[-.73,.76],[-.84,.32],[-.83,-.34],[-.76,-.78],[-.65,-1.02]];
+ const outline=[[-.41,-1.15],[.41,-1.15],[.66,-1.02],[.76,-.78],[.83,-.34],[.84,.32],[.79,.76],[.65,1.03],[.49,1.15],[-.49,1.15],[-.65,1.03],[-.79,.76],[-.84,.32],[-.83,-.34],[-.76,-.78],[-.66,-1.02]];
  function ring(y,sx,sz,dz=0){return {y,points:outline.map(([x,z])=>[x*sx,z*sz+dz])}}
  const chassis=new T.Group();drone.add(chassis);
  loft(chassis,dark,[ring(-.37,.76,.83),ring(-.30,.94,.96),ring(-.16,1,.99),ring(-.075,.96,.98)]);
@@ -77,17 +79,27 @@ try {
    const vent=box(chassis,black,.018,.06,.085,side*.794,-.185,-.48+i*.115);vent.rotation.x=-.15;
  }
  const shell=new T.Group();drone.add(shell);
- loft(shell,graphite,[ring(.035,.99,1.01),ring(.10,1.045,1.02),ring(.29,1.04,1.01),ring(.48,.91,.96,-.025),ring(.64,.72,.84,-.055),ring(.69,.57,.71,-.085)]);
+ loft(shell,graphite,[ring(.035,.99,1.01),ring(.10,1.045,1.02),ring(.26,1.04,1.025),ring(.39,.99,.99,-.015),ring(.52,.85,.90,-.055),ring(.59,.68,.78,-.085),ring(.62,.58,.72,-.085)]);
  loft(shell,dark,[ring(.027,.975,.997),ring(.055,1.018,1.012),ring(.075,1.02,1.014)]);
  // Fine top accent, sculpted panel and inset forward-facing optical windows.
  const crown=[[-.33,-.79],[.33,-.79],[.48,-.52],[.40,.34],[.25,.58],[-.25,.58],[-.40,.34],[-.48,-.52]];
- plate(shell,graphite,crown,.018,.675,.015);
- box(shell,black,.32,.017,.055,0,.714,.36);box(shell,led,.245,.018,.025,0,.719,.36);
+ plate(shell,graphite,crown,.012,.609,.012);
+ // Narrow seams and inset black forward fascia, as in a studio product render.
+ const face=new T.Group();face.position.set(0,.235,1.133);shell.add(face);
+ const fasciaShape=[[-.56,-.12],[.56,-.12],[.64,-.055],[.64,.075],[.53,.145],[-.53,.145],[-.64,.075],[-.64,-.055]];
+ const faceShape=new T.Shape();fasciaShape.forEach(([x,y],i)=>i?faceShape.lineTo(x,y):faceShape.moveTo(x,y));faceShape.closePath();
+ mesh(new T.ExtrudeGeometry(faceShape,{depth:.026,bevelEnabled:true,bevelSize:.028,bevelThickness:.015,bevelSegments:3,steps:1}),noseBlack,face);
+ box(face,dark,.53,.124,.024,0,.008,.047);
+ box(shell,black,.23,.012,.040,0,.632,.34);box(shell,led,.14,.013,.018,0,.637,.34);
+ for(const side of [-1,1]){
+   const strip=box(shell,satin,.012,.014,.52,side*.41,.586,-.02);strip.rotation.z=side*.38;
+   for(let j=0;j<4;j++){const slit=box(shell,noseBlack,.022,.07,.055,side*(.645+j*.026),.397-j*.026,.69);slit.rotation.z=side*.5;}
+ }
  for(const sign of [-1,1]){
-   for(let i=0;i<5;i++)box(shell,black,.025,.012,.12,sign*(.26+i*.036),.682,-.51);
-   const sensor=mesh(new T.SphereGeometry(.12,24,16),black,shell,sign*.30,.21,1.105);sensor.scale.set(1,.62,.28);
-   const pupil=mesh(new T.SphereGeometry(.073,24,16),glass,shell,sign*.30,.21,1.138);pupil.scale.set(1,.82,.32);
-   box(shell,dark,.16,.035,.045,sign*.35,.34,1.02);
+   for(let i=0;i<5;i++)box(shell,black,.020,.012,.11,sign*(.22+i*.033),.628,-.46);
+   const sensor=mesh(new T.SphereGeometry(.12,24,16),black,shell,sign*.437,.244,1.185);sensor.scale.set(1,.62,.28);
+   const pupil=mesh(new T.SphereGeometry(.073,24,16),glass,shell,sign*.437,.244,1.214);pupil.scale.set(1,.82,.32);
+   box(shell,dark,.13,.025,.032,sign*.43,.36,1.01);
  }
  // Decorative screw-head detail on the underside.
  for(const x of [-.48,.48])for(const z of [-.75,.67]){
@@ -112,30 +124,39 @@ try {
  }
  const bladeGeo=bladeGeometry();
  for(const sx of [-1,1])for(const sz of [-1,1]){
-   const ax=sx*.65,az=sz*.61,bx=sx*(sz>0?2.12:1.98),bz=sz*(sz>0?1.65:1.58);
+   const ax=sx*.66,az=sz*(sz>0?.87:.61),bx=sx*(sz>0?2.18:1.88),bz=sz*(sz>0?1.34:1.52);
    const length=Math.hypot(bx-ax,bz-az);
    const arm=new T.Group();arm.position.set(ax,-.055,az);arm.rotation.y=-Math.atan2(bz-az,bx-ax);chassis.add(arm);
    const armOutline=[[0,-.19],[length*.28,-.165],[length*.82,-.115],[length,-.115],[length+.06,-.06],[length+.06,.06],[length,.115],[length*.82,.115],[length*.28,.165],[0,.19]];
-   plate(arm,graphite,armOutline,.19,0,.038);
+   plate(arm,armMetal,armOutline,.23,-.015,.038);
    plate(arm,dark,armOutline.map(([x,z])=>[x,z*.78]),.055,-.065,.018);
-   plate(arm,graphite,[[.10,-.10],[length*.84,-.062],[length*.94,0],[length*.84,.062],[.10,.10]],.014,.213,.01);
-   box(arm,black,.015,.015,.21,length*.24,.217,0);
+   plate(arm,graphite,[[.10,-.10],[length*.84,-.062],[length*.94,0],[length*.84,.062],[.10,.10]],.014,.229,.01);
+   box(arm,black,.015,.015,.21,length*.24,.233,0);
+   for(const faceSide of [-1,1]){
+     const fastener=cylinder(arm,satin,.032,.032,.008,length*.48,.10,faceSide*.155,24);fastener.rotation.x=Math.PI/2;
+     box(arm,noseBlack,.030,.005,.20,length*.76,.236,0);
+   }
    // Layered motor appearance and small status light.
-   cylinder(chassis,black,.245,.225,.09,bx,-.066,bz,48);
+   cylinder(chassis,black,.255,.23,.105,bx,-.065,bz,48);
    cylinder(chassis,dark,.22,.24,.17,bx,.045,bz,48);
-   cylinder(chassis,silver,.211,.222,.17,bx,.185,bz,48);
+   cylinder(chassis,silver,.211,.222,.19,bx,.175,bz,56);
    cylinder(chassis,black,.212,.212,.043,bx,.283,bz,48);
-   cylinder(chassis,led,.23,.23,.019,bx,-.032,bz,48);
-   for(let j=0;j<16;j++){const a=j*Math.PI/8;const detail=box(chassis,black,.015,.055,.024,bx+Math.cos(a)*.212,.205,bz+Math.sin(a)*.212);detail.rotation.y=-a}
-   const foot=cylinder(chassis,rubber,.079,.052,.27,bx,-.23,bz);foot.rotation.z=-sx*.12;
+   // Localized green indicator window rather than a glowing ring.
+   box(chassis,noseBlack,.19,.063,.05,bx,-.015,bz+.226);
+   box(chassis,led,.145,.033,.022,bx,-.011,bz+.259);
+   for(let j=0;j<12;j++){const a=j*Math.PI/6;const detail=box(chassis,black,.011,.026,.016,bx+Math.cos(a)*.211,.277,bz+Math.sin(a)*.211);detail.rotation.y=-a}
+   const foot=new T.Group();foot.position.set(bx,-.108,bz);foot.rotation.z=sx*.21;chassis.add(foot);
+   loft(foot,dark,[{y:-.53,points:[[-.055,-.06],[.055,-.06],[.055,.06],[-.055,.06]]},{y:-.33,points:[[-.085,-.079],[.085,-.079],[.085,.079],[-.085,.079]]},{y:0,points:[[-.115,-.09],[.115,-.09],[.115,.09],[-.115,.09]]}]);
+   box(foot,rubber,.115,.036,.12,0,-.535,0);
    const rotor=new T.Group();rotor.position.set(bx,.338,bz);drone.add(rotor);
    cylinder(rotor,black,.082,.10,.065,0,0,0,32);cylinder(rotor,silver,.045,.045,.012,0,.036,0,24);
    const blades=new T.Group();rotor.add(blades);mesh(bladeGeo,bladeMaterial,blades,0,.026,0);const opposite=mesh(bladeGeo,bladeMaterial,blades,0,.026,0);opposite.rotation.y=Math.PI;
+   for(const sign of [-1,1]){const tip=box(blades,amberTip,.055,.012,.041,sign*.97,.042,sign*.016);tip.rotation.y=sign*.12;}
    const blur=mesh(new T.PlaneGeometry(2.14,2.14),new T.MeshBasicMaterial({map:blurTexture,transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide}),rotor,0,.044,0);blur.rotation.x=-Math.PI/2;
    propellers.push({rotor,blades,blur,phase:(propellers.length+1)*Math.PI/5,direction:sx*sz});
  }
  // Three-axis camera-inspired exterior, with nested lens rings and glass reflections.
- const gimbal=new T.Group();gimbal.position.set(0,-.28,1.02);drone.add(gimbal);
+ const gimbal=new T.Group();gimbal.position.set(0,-.29,1.12);gimbal.scale.setScalar(1.14);drone.add(gimbal);
  box(gimbal,dark,.68,.14,.27,0,.19,-.08);
  for(const side of [-1,1]){
    const mount=mesh(new T.CapsuleGeometry(.077,.22,5,14),dark,gimbal,side*.326,.018,-.04);mount.rotation.x=-.12;
@@ -143,6 +164,9 @@ try {
    const cap=cylinder(gimbal,black,.101,.101,.071,side*.353,-.075,.045,40);cap.rotation.z=Math.PI/2;
  }
  const camBody=mesh(new T.SphereGeometry(1,40,24),dark,gimbal,0,-.08,.12);camBody.scale.set(.286,.235,.22);
+ const housingShape=[[-.235,-.17],[.235,-.17],[.28,-.115],[.28,.115],[.235,.17],[-.235,.17],[-.28,.115],[-.28,-.115]];
+ const housingProfile=new T.Shape();housingShape.forEach(([x,y],i)=>i?housingProfile.lineTo(x,y):housingProfile.moveTo(x,y));housingProfile.closePath();
+ mesh(new T.ExtrudeGeometry(housingProfile,{depth:.09,bevelEnabled:true,bevelSize:.034,bevelThickness:.028,bevelSegments:3,steps:1}),dark,gimbal,0,-.075,.215);
  const lensGroup=new T.Group();lensGroup.position.set(0,-.07,.25);gimbal.add(lensGroup);lensGroup.rotation.x=Math.PI/2;
  cylinder(lensGroup,black,.207,.228,.15,0,.015,0,56);
  cylinder(lensGroup,silver,.203,.208,.025,0,.103,0,56);
@@ -150,7 +174,7 @@ try {
  cylinder(lensGroup,dark,.163,.168,.023,0,.15,0,56);
  cylinder(lensGroup,glass,.151,.151,.014,0,.164,0,56);
  const lens=mesh(new T.SphereGeometry(.145,48,24,0,Math.PI*2,0,Math.PI/2),glass,lensGroup,0,.17,0);lens.scale.y=.30;
- const innerGlass=new T.MeshPhysicalMaterial({color:0x162a34,metalness:.3,roughness:.08,clearcoat:1});
+ const innerGlass=new T.MeshPhysicalMaterial({color:0x102922,metalness:.38,roughness:.065,clearcoat:1});
  cylinder(lensGroup,innerGlass,.082,.082,.004,0,.208,0,40);
  // Fine ring detail around the camera lens.
  for(let j=0;j<36;j++){const a=j*Math.PI/18;const notch=box(lensGroup,black,.012,.04,.009,Math.cos(a)*.194,.09,Math.sin(a)*.194);notch.rotation.y=-a}
@@ -185,7 +209,7 @@ try {
  // Camera is driven only by scroll position; the final view is close enough to fill the viewport with the chip.
  const V=(x,y,z)=>new T.Vector3(x,y,z);
  const frames=[
- {t:0,pos:V(2.65,1.85,7.3),look:V(0,.10,0)},
+ {t:0,pos:V(.09,1.03,7.55),look:V(0,.12,0)},
  {t:.25,pos:V(3.2,3.0,4.5),look:V(0,.2,0)},
  {t:.49,pos:V(1.45,2.7,2.2),look:V(0,.21,0)},
  {t:.70,pos:V(.39,1.42,.62),look:V(0,.29,0)},
@@ -196,9 +220,45 @@ try {
  // The final close-up is responsive: horizontal frustum remains narrower than the die.
  frames[5].pos.y=chipTop+.24;frames[5].look.y=chipTop;
  function frameAt(t){let j=0;while(j<frames.length-2&&t>frames[j+1].t)j++;const a=frames[j],b=frames[j+1],u=smooth(a.t,b.t,t);camera.position.copy(a.pos).lerp(b.pos,u);const target=a.look.clone().lerp(b.look,u);const mobile=innerWidth<730;const far=1-smooth(.05,.50,t);camera.position.sub(target).multiplyScalar(1+(mobile?.48:0)*far).add(target);const aspect=innerWidth/Math.max(1,innerHeight);if(t>.85){const cap=.65/(2*Math.tan(T.MathUtils.degToRad(39/2))*Math.max(aspect,1));camera.position.y-=Math.max(0,.24-cap)*smooth(.85,1,t)}camera.up.set(0,1-smooth(.55,.93,t),-smooth(.55,.93,t)).normalize();camera.lookAt(target)}
+ // A subtle, depth-aware rear defocus for the opening shot. No blur during the teardown.
+ let dof=null;
+ if(renderer.capabilities.isWebGL2 && renderer.extensions.has('EXT_color_buffer_float')){
+   const target=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,minFilter:T.LinearFilter,magFilter:T.LinearFilter,depthBuffer:true});
+   target.depthTexture=new T.DepthTexture(1,1,T.UnsignedIntType);
+   const uniforms={image:{value:target.texture},depth:{value:target.depthTexture},pixel:{value:new T.Vector2(1,1)},focus:{value:6},strength:{value:0},nearClip:{value:camera.near},farClip:{value:camera.far}};
+   const material=new T.ShaderMaterial({
+     uniforms,depthTest:false,depthWrite:false,
+     vertexShader:'varying vec2 vUv; void main(){vUv=uv; gl_Position=vec4(position.xy,0.,1.);}',
+     fragmentShader:`
+       uniform sampler2D image; uniform sampler2D depth;
+       uniform vec2 pixel; uniform float focus,strength,nearClip,farClip;
+       varying vec2 vUv;
+       float distanceAt(vec2 uv){float d=texture2D(depth,uv).r;return nearClip*farClip/(farClip-(farClip-nearClip)*d);}
+       void main(){
+         float z=distanceAt(vUv);
+         float amount=smoothstep(focus+.42,focus+2.6,z)*strength;
+         vec4 color=texture2D(image,vUv);
+         vec4 sum=color*2.;float weight=2.;
+         for(int i=0;i<12;i++){
+           float angle=float(i)*2.39996323;
+           float r=sqrt((float(i)+.5)/12.);
+           vec2 sampleUV=clamp(vUv+vec2(cos(angle),sin(angle))*pixel*r*amount,vec2(0.),vec2(1.));
+           float otherZ=distanceAt(sampleUV);
+           float w=smoothstep(focus+.22,focus+.65,otherZ);
+           sum+=texture2D(image,sampleUV)*w;weight+=w;
+         }
+         gl_FragColor=mix(color,sum/weight,smoothstep(.05,.65,amount));
+         #include <tonemapping_fragment>
+         #include <colorspace_fragment>
+       }`
+   });
+   const post=new T.Scene();post.add(new T.Mesh(new T.PlaneGeometry(2,2),material));
+   dof={target,uniforms,post,camera:new T.Camera()};
+ }
+ const focusPoint=new T.Vector3(),pixelSize=new T.Vector2();
  let lastW=0,lastH=0,lastTime=0;
  renderFrame=(time)=>{
-   if(lastW!==innerWidth||lastH!==innerHeight){lastW=innerWidth;lastH=innerHeight;renderer.setSize(lastW,lastH,false);camera.aspect=lastW/Math.max(1,lastH);camera.updateProjectionMatrix();needs=true}
+   if(lastW!==innerWidth||lastH!==innerHeight){lastW=innerWidth;lastH=innerHeight;renderer.setSize(lastW,lastH,false);camera.aspect=lastW/Math.max(1,lastH);camera.updateProjectionMatrix();if(dof){renderer.getDrawingBufferSize(pixelSize);dof.target.setSize(pixelSize.x,pixelSize.y);dof.uniforms.pixel.value.set(1/pixelSize.x,1/pixelSize.y)}needs=true}
    const open=smooth(.10,.52,p);shell.position.set(-2.35*open,1.35*open,-1.30*open);shell.rotation.z=-.31*open;shell.rotation.y=.38*open;
    // Animation speed is purely a visual effect, independent of any real motor.
    const dt=lastTime?Math.min((time-lastTime)/1000,.05):0;lastTime=time;
@@ -208,7 +268,17 @@ try {
      o.phase=(o.phase+dt*16*o.direction*spin)%(Math.PI*2);
      o.rotor.rotation.y=o.phase;o.blur.material.opacity=.82*spin;o.blur.visible=spin>.02;
    });
-   frameAt(p);renderer.render(scene,camera);needs=false;
+   frameAt(p);
+   const defocus=motion.matches?0:1-smooth(.08,.25,p);
+   if(dof&&defocus>.015){
+     camera.updateMatrixWorld();
+     focusPoint.set(0,.06,1.38).applyMatrix4(camera.matrixWorldInverse);
+     dof.uniforms.focus.value=-focusPoint.z;
+     dof.uniforms.strength.value=3.8*renderer.getPixelRatio()*defocus;
+     renderer.setRenderTarget(dof.target);renderer.render(scene,camera);
+     renderer.setRenderTarget(null);renderer.render(dof.post,dof.camera);
+   }else renderer.render(scene,camera);
+   needs=false;
    if(p<.44&&!motion.matches)requestDraw();
  };
  document.querySelector('#hardware').addEventListener('webglcontextlost',e=>{e.preventDefault();renderFrame=null;sceneEl.classList.remove('ready')});
