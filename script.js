@@ -1,5 +1,5 @@
 /* A single camera journey. The drone is a procedural illustration, not a flight project. */
-const sceneEl=document.querySelector('#scene'), root=document.documentElement, hero=document.querySelector('.journey'), core=document.querySelector('.core-copy'), progress=document.querySelector('.page-progress i'), stage=document.querySelector('#scene-stage');
+const sceneEl=document.querySelector('#scene'), root=document.documentElement, hero=document.querySelector('.journey'), progress=document.querySelector('.page-progress i'), stage=document.querySelector('#scene-stage');
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const clamp=x=>Math.max(0,Math.min(1,x));
 const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
@@ -7,12 +7,12 @@ let p=0,visible=true,renderFrame=null,needs=true;
 function readScroll(){
  const top=hero.getBoundingClientRect().top;
  p=motion.matches?(top < -hero.offsetHeight*.65 ? 1:0):clamp(-top/Math.max(1,hero.offsetHeight-innerHeight));
- const reveal=motion.matches?0:smooth(.79,.96,p);
+
  root.style.setProperty('--intro-alpha',String(1-smooth(.08,.35,p)));
- root.style.setProperty('--core-alpha',String(reveal));
+
  root.style.setProperty('--chip-alpha',String(smooth(.38,.86,p)));
  root.style.setProperty('--drone-scale',String(1+p*2.5));
- core.classList.toggle('active',reveal>.6);
+
  stage.textContent=p<.25?'01 / THE SYSTEM':p<.55?'01 / INSIDE THE SYSTEM':'02 / THE CORE';
  progress.style.transform='scaleX('+clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+')';
  needs=true;requestDraw();
