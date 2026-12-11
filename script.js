@@ -21,6 +21,35 @@ let scheduled=false;
 function requestDraw(){if(!scheduled&&renderFrame){scheduled=true;requestAnimationFrame(t=>{scheduled=false;if(visible&&renderFrame)renderFrame(t)})}}
 addEventListener('scroll',readScroll,{passive:true});addEventListener('resize',readScroll,{passive:true});motion.addEventListener?.('change',readScroll);readScroll();
 document.addEventListener('visibilitychange',()=>{visible=!document.hidden;if(visible){needs=true;requestDraw()}});
+
+/* Keep the navigation current independently of the WebGL renderer. */
+const portfolioNav=document.querySelector('nav[aria-label="Main navigation"]');
+const portfolioNavLinks=Array.from(portfolioNav.querySelectorAll('.links a[href^="#"], .contact-link[href^="#"]'));
+const portfolioSections=Array.from(document.querySelectorAll('main section[id]'));
+let navigationFrame=0;
+function updateActiveNavigation(){
+ navigationFrame=0;
+ const marker=portfolioNav.getBoundingClientRect().bottom+45;
+ let activeId='';
+ for(const section of portfolioSections){
+  if(section.getBoundingClientRect().top<=marker) activeId=section.id;
+  else break;
+ }
+ if(portfolioSections.length && window.scrollY>0 && window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-3) activeId=portfolioSections[portfolioSections.length-1].id;
+ for(const link of portfolioNavLinks){
+  const current=link.getAttribute('href')==='#'+activeId;
+  if(current){if(link.getAttribute('aria-current')!=='location')link.setAttribute('aria-current','location');}
+  else if(link.hasAttribute('aria-current'))link.removeAttribute('aria-current');
+ }
+}
+function queueActiveNavigation(){if(!navigationFrame)navigationFrame=requestAnimationFrame(updateActiveNavigation);}
+addEventListener('scroll',queueActiveNavigation,{passive:true});
+addEventListener('resize',queueActiveNavigation,{passive:true});
+addEventListener('hashchange',queueActiveNavigation);
+addEventListener('pageshow',queueActiveNavigation);
+document.fonts?.ready.then(queueActiveNavigation);
+queueActiveNavigation();
+
 try {
  const T=await import('https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js');
  const renderer=new T.WebGLRenderer({canvas:document.querySelector('#hardware'),antialias:true,alpha:false,powerPreference:'high-performance'});
