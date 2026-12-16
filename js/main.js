@@ -5,6 +5,28 @@
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
+  /* ---------- theme ---------- */
+  const themeBtn = $('.theme');
+  const themeMeta = $('meta[name=theme-color]');
+  const store = (v) => { try { v == null ? localStorage.removeItem('theme') : localStorage.setItem('theme', v); } catch (_) {} };
+  const stored = () => { try { const v = localStorage.getItem('theme'); return v === 'dark' || v === 'light' ? v : null; } catch (_) { return null; } };
+  const applyTheme = (t, animate) => {
+    if (animate) { root.classList.add('theme-anim'); setTimeout(() => root.classList.remove('theme-anim'), 500); }
+    root.dataset.theme = t;
+    if (themeMeta) themeMeta.content = t === 'dark' ? '#14120e' : '#ece8dd';
+    const next = t === 'dark' ? 'Light' : 'Dark';
+    themeBtn.setAttribute('aria-label', `Switch to ${next.toLowerCase()} theme`);
+    $('.theme__label', themeBtn).textContent = next;
+    root.dispatchEvent(new CustomEvent('themechange', { detail: t }));
+  };
+  applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light', false);
+  themeBtn.addEventListener('click', () => {
+    const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    store(t); applyTheme(t, true);
+  });
+  // follow the system setting until the visitor makes their own choice
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => { if (!stored()) applyTheme(e.matches ? 'dark' : 'light', true); });
+
   /* ---------- hero load-in + letter proximity ---------- */
   const hero = $('.hero');
   const letters = $$('.hero .l');
@@ -86,7 +108,12 @@
     const counter = $('#scope-n');
     const btn = $('#scope-toggle');
     const speedEl = $('#scope-speed');
-    const INK = '#16140f', PAPER = '#ece8dd', SIGNAL = '#d9431e', GRID = '#2e2b24', DIM = '#8c867a';
+    let INK, PAPER, SIGNAL, GRID, DIM;       // read from the theme's panel colours
+    const palette = () => {
+      const c = getComputedStyle(root), v = n => c.getPropertyValue(n).trim();
+      INK = v('--pbg'); PAPER = v('--pfg'); SIGNAL = v('--psignal'); GRID = v('--pgrid'); DIM = v('--pmuted');
+    };
+    palette();
     const HI = .35, LO = -.15;               // threshold and reset level (hysteresis)
     const WINDOW = 6;                         // seconds visible
     const SAMPLES = 240;
@@ -167,6 +194,7 @@
     reps = 0; armed = true; marks = []; counter.textContent = '0';
 
     size(); draw();
+    root.addEventListener('themechange', () => { palette(); draw(); });
     new ResizeObserver(() => { size(); draw(); }).observe(canvas);
     new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; loop(); }).observe(canvas);
     document.addEventListener('visibilitychange', loop);
