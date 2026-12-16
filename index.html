@@ -9,52 +9,59 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<style>
+*{box-sizing:border-box}
+:root{--accent:#ffae56;--line:#414345;scroll-padding-top:120px;background:#101214;color:#f4f2eb;font:16px/1.55 Inter,Arial,sans-serif}
+body{width:90%;max-width:1500px;margin:auto;overflow-wrap:anywhere}
+a{color:inherit;text-underline-offset:5px}a:hover,a[aria-current],small,.tag,.meta,.project-award strong,h1 span,.logo span{color:var(--accent)}
+.skip{position:absolute;top:-100px}.skip:focus{top:0;background:black;z-index:10}
+nav,.links,.row,.aw div,.bars p{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+nav{position:sticky;top:0;z-index:5;background:#101214;border-bottom:1px solid var(--line);padding:16px 0;font-size:14px}
+nav a{text-decoration:none;transition:color .18s}nav a:hover,nav a[aria-current]:not(.logo){text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.logo{font-size:26px;letter-spacing:-2px;font-weight:700}.links{gap:3vw}
+header{display:grid;grid-template-columns:2fr 1fr auto;align-items:start;gap:3vw;padding:6vw 0}
+h1,h2,h3,p,ul{margin:0}h1{grid-column:1/-1;font-size:min(17.8vw,285px);line-height:1;letter-spacing:-.086em;margin-left:-.055em;white-space:nowrap}
+.intro-quote{font:italic clamp(18px,1.7vw,28px)/1.4 Georgia,serif}
+.bio{font-weight:500;letter-spacing:-.035em}
+small,.tag,.meta,.tags,.chips,footer,.project-award span{font:13px/1.6 'IBM Plex Mono',monospace;letter-spacing:0}
+small{display:block;margin-top:8px}
+.hero-action{background:var(--accent);color:#101214;padding:14px 20px;font-weight:600;text-decoration:none}.hero-action:hover{background:white;color:black}
+section{border-top:1px solid #999;padding:32px 0 90px;display:grid;grid-template-columns:30% 1fr;gap:22px 3%}
+section>*{grid-column:2}h2{grid-column:1;grid-row:1;font-size:clamp(30px,4vw,68px);letter-spacing:-.065em;line-height:1.05}
+h3,.num{display:block;font-size:clamp(25px,2.6vw,42px);line-height:1.1;letter-spacing:-.05em}
+article+article,.row,.aw,.stats>div{border-top:1px solid var(--line);margin-top:26px;padding-top:24px}
+p,.aw span,.row span,.stats span{color:#bcbfc1}p{max-width:70ch;margin-top:12px}.intro-quote{margin:0;color:inherit}.tag{display:block;margin-bottom:8px}
+.tags,.chips,.project-award{display:flex;gap:8px 16px;flex-wrap:wrap;margin:16px 0;color:#ddd}
+.lnk{display:inline-block;margin-right:15px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+ul{list-style:none;padding:0}.aw,.row{margin:0;padding:16px 0}.row{text-decoration:none}.aw span,.row b{text-align:right}.row b{min-width:0}footer{padding:24px 0;border-top:1px solid var(--line)}
+@media(max-width:900px){header{grid-template-columns:1fr 1fr}.hero-action{justify-self:start}.intro-quote{grid-column:1/-1}section{display:block;padding-bottom:56px}h2{margin-bottom:30px;color:var(--accent)}}
+@media(max-width:680px){nav{flex-wrap:wrap;gap:8px;padding:8px 0 16px}.links{order:3;width:100%;font-size:clamp(10px,2.95vw,14px);gap:2px}header{display:flex;flex-direction:column;gap:24px;padding:44px 0}.aw div,.row{display:grid;gap:4px}.aw span,.row b{text-align:left}.stats{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
 
 </head>
 <body>
-<a class="skip" href="#about">Skip animation to portfolio</a>
+<a class="skip" href="#projects">Skip to projects</a>
 <nav aria-label="Main navigation">
   <a class="logo" href="#home" aria-label="Home">VK<span>.</span></a>
-  <div class="links"><a href="#about">About</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#awards">Awards</a></div>
+  <div class="links"><a href="#projects">Projects</a><a href="#about">About</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#awards">Awards</a></div>
   <a class="contact-link" href="#contact">Contact <span aria-hidden="true">↗</span></a>
 </nav>
-<div id="scene" aria-hidden="true">
-  <div class="fallback-drone">
-  <svg viewBox="0 0 900 510" xmlns="http://www.w3.org/2000/svg">
-    <defs><linearGradient id="metal" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#7e8386"/><stop offset=".45" stop-color="#41484c"/><stop offset="1" stop-color="#161a1d"/></linearGradient><linearGradient id="arm"><stop stop-color="#20282b"/><stop offset=".55" stop-color="#5e666a"/><stop offset="1" stop-color="#252b2e"/></linearGradient><radialGradient id="lens"><stop stop-color="#647e86"/><stop offset=".35" stop-color="#192b37"/><stop offset=".75" stop-color="#10151a"/><stop offset="1" stop-color="#4d565a"/></radialGradient></defs>
-    <g stroke="#899194" stroke-opacity=".38" stroke-width="1"><path d="M400 223 165 110 145 140 382 274Z M500 223 735 110 755 140 518 274Z M385 270 110 363 135 397 420 310Z M515 270 790 363 765 397 480 310Z" fill="url(#arm)"/>
-    <path d="M370 185 430 153 489 155 531 185 562 263 522 329 378 329 338 263Z" fill="url(#metal)"/>
-    <path d="M370 185 430 153 489 155 531 185 508 232 392 232Z" fill="#666e71" opacity=".42"/>
-    <path d="M380 329 392 354 508 354 522 329" fill="#23282b"/>
-    <rect x="412" y="313" width="76" height="75" rx="16" fill="#242a2e"/><circle cx="450" cy="351" r="27" fill="url(#lens)"/><circle cx="450" cy="351" r="15" fill="#0b141c"/></g>
-    <g fill="#252b2e" stroke="#737c80" stroke-width="1.5">
-      <g transform="translate(155 126)"><ellipse rx="30" ry="20"/><path d="M-29 0v24q29 23 58 0V0" fill="url(#metal)"/><ellipse rx="30" ry="20"/><path d="M-29 17q29 22 58 0" stroke="#bd9167" stroke-width="3"/><path d="M-105 -4Q-45 -18 0 -2Q45 14 105 4Q50 21 0 5Q-55 -10 -105 -4" fill="#72797c"/></g>
-      <g transform="translate(745 126)"><ellipse rx="30" ry="20"/><path d="M-29 0v24q29 23 58 0V0" fill="url(#metal)"/><ellipse rx="30" ry="20"/><path d="M-29 17q29 22 58 0" stroke="#bd9167" stroke-width="3"/><path d="M-105 -4Q-45 -18 0 -2Q45 14 105 4Q50 21 0 5Q-55 -10 -105 -4" fill="#72797c"/></g>
-      <g transform="translate(120 374)"><ellipse rx="35" ry="23"/><path d="M-34 0v28q34 25 68 0V0" fill="url(#metal)"/><ellipse rx="35" ry="23"/><path d="M-34 20q34 24 68 0" stroke="#bd9167" stroke-width="3"/><path d="M-115 -4Q-50 -20 0 -2Q50 15 115 4Q55 24 0 5Q-60 -10 -115 -4" fill="#72797c"/></g>
-      <g transform="translate(780 374)"><ellipse rx="35" ry="23"/><path d="M-34 0v28q34 25 68 0V0" fill="url(#metal)"/><ellipse rx="35" ry="23"/><path d="M-34 20q34 24 68 0" stroke="#bd9167" stroke-width="3"/><path d="M-115 -4Q-50 -20 0 -2Q50 15 115 4Q55 24 0 5Q-60 -10 -115 -4" fill="#72797c"/></g>
-    </g>
-  </svg></div>
-  <div class="fallback-chip"></div>
-  <canvas id="hardware"></canvas>
-</div>
-<div class="page-progress" aria-hidden="true"><i></i></div>
-<header id="home" class="journey">
-  <div class="viewport">
-    <div class="intro">
-      <p class="eyebrow">COMPUTER ENGINEERING / WATERLOO</p>
-      <h1>Vraj Khatri<span>.</span></h1>
+<header id="home">
+<h1>Vraj Khatri<span>.</span></h1>
       <p class="intro-quote"><em>You've probably heard that curiosity killed the cat.<br>But did you know that <strong>satisfaction brought it back?</strong></em></p>
-      <p class="availability"><i></i> Available for Summer 2027 co-op</p>
-    </div>
-    <div class="scene-caption" aria-hidden="true"><span id="scene-stage">01 / THE SYSTEM</span><span class="scene-line"></span></div>
-
-    <a class="hero-action" href="#projects">View projects <span aria-hidden="true">↓</span></a>
-  </div>
-</header>
+      <div class="bio">Computer Engineering<br>University of Waterloo<br><small>Available for Summer 2027 co-op</small></div>
+<a class="hero-action" href="#projects">View projects ↓</a></header>
 
 <main id="portfolio">
-<section id="about" class="chip"><p class="section-index">01 / ABOUT</p>
+<section id="projects" class="chip">
+<h2>Projects</h2>
+  <div class="grid2 projects-grid">
+    <article class="box tilt rv project-card"><div class="project-heading"><div class="project-title"><span class="tag">ECE 198, team GMI</span><h3>Healthcare Wristband</h3></div></div><div class="project-body"><p>A wristband that tracks patients' physical rehabilitation exercises. It counts reps and range of motion, measures heart rate and SpO2, and flashes a STOP light if a patient is overdoing it. A laptop app runs the prescribed session, logs everything to a database and shows a live dashboard. Paired with a computer-vision coach, it forms a full exercise coach for CCCARE.</p><p><b>My part:</b> the bicep-curl rep counter and the JSON data logger.</p><p class="tags"><span>ESP32</span><span>Arduino</span><span>Python</span><span>MMA7361</span><span>MAX30102</span><span>REST API</span></p><a class="lnk" href="https://github.com/ethereality-v/healthcare_wristband" target="_blank" rel="noopener">View on GitHub</a></div></article>
+    <article class="box tilt rv project-card"><div class="project-heading"><div class="project-title"><span class="tag">Game jam · Hack Club Haven 2026</span><h3>Butt Bounce: Rooftop Rush</h3></div><div class="project-award"><strong>3rd Place — Regional</strong><span>Hack Club Haven · Nov 14, 2026</span><a class="lnk certificate-link" href="assets/hack-club-haven-2026.png" target="_blank" rel="noopener" style="display:none">View certificate</a></div></div><div class="project-body"><p>A goofy 3D platformer where you charge your bounce, launch across rooftops, dodge hazards and collect coins. How far can you get without falling? Built with Eknoor Wadhwa at Hack Club Haven, a global game design competition, where we won <strong>third place regionally</strong> with our open-source game.</p><p class="tags"><span>Godot</span><span>3D game</span><span>itch.io</span></p><a class="lnk" href="https://spidervraj.itch.io/butt-bounce-rooftop-rush" target="_blank" rel="noopener">Play on itch.io</a></div></article>
+  </div>
+</section>
+<section id="about" class="chip">
 <h2>About me</h2>
   <p class="big rv">I graduated first in my class from the International English School of Abidjan, Ivory Coast, then started Computer Engineering at Waterloo. This summer of 2027 I want to spend on a co-op where I can build real things and learn from a team.</p>
   <div class="stats">
@@ -67,7 +74,7 @@
   <div class="chips rv"><span style="--i:0">English</span><span style="--i:1">French</span><span style="--i:2">Gujarati</span><span style="--i:3">Hindi</span></div>
 </section>
 
-<section id="education" class="chip"><p class="section-index">02 / EDUCATION</p>
+<section id="education" class="chip">
 <h2>Education</h2>
   <div class="tl">
     <article class="box rv"><h3>University of Waterloo</h3><p class="meta">Computer Engineering, first year</p><p>Available for a Summer 2027 co-op term.</p></article>
@@ -84,7 +91,7 @@
   </div>
 </section>
 
-<section id="experience" class="chip"><p class="section-index">03 / EXPERIENCE</p>
+<section id="experience" class="chip">
 <h2>Experience</h2>
   <div class="grid2">
     <article class="box tilt rv"><span class="tag">1 month internship</span><h3>MTN</h3><p class="meta">Telecommunications and fintech company</p>
@@ -94,15 +101,9 @@
   </div>
 </section>
 
-<section id="projects" class="chip"><p class="section-index">04 / PROJECTS</p>
-<h2>Projects</h2>
-  <div class="grid2 projects-grid">
-    <article class="box tilt rv project-card"><div class="project-heading"><div class="project-title"><span class="tag">ECE 198, team GMI</span><h3>Healthcare Wristband</h3></div></div><div class="project-body"><p>A wristband that tracks patients' physical rehabilitation exercises. It counts reps and range of motion, measures heart rate and SpO2, and flashes a STOP light if a patient is overdoing it. A laptop app runs the prescribed session, logs everything to a database and shows a live dashboard. Paired with a computer-vision coach, it forms a full exercise coach for CCCARE.</p><p><b>My part:</b> the bicep-curl rep counter and the JSON data logger.</p><p class="tags"><span>ESP32</span><span>Arduino</span><span>Python</span><span>MMA7361</span><span>MAX30102</span><span>REST API</span></p><a class="lnk" href="https://github.com/ethereality-v/healthcare_wristband" target="_blank" rel="noopener">View on GitHub</a></div></article>
-    <article class="box tilt rv project-card"><div class="project-heading"><div class="project-title"><span class="tag">Game jam · Hack Club Haven 2026</span><h3>Butt Bounce: Rooftop Rush</h3></div><div class="project-award"><strong>3rd Place — Regional</strong><span>Hack Club Haven · Nov 14, 2026</span><a class="lnk certificate-link" href="assets/hack-club-haven-2026.png" target="_blank" rel="noopener" style="display:none">View certificate</a></div></div><div class="project-body"><p>A goofy 3D platformer where you charge your bounce, launch across rooftops, dodge hazards and collect coins. How far can you get without falling? Built with Eknoor Wadhwa at Hack Club Haven, a global game design competition, where we won <strong>third place regionally</strong> with our open-source game.</p><p class="tags"><span>Godot</span><span>3D game</span><span>itch.io</span></p><a class="lnk" href="https://spidervraj.itch.io/butt-bounce-rooftop-rush" target="_blank" rel="noopener">Play on itch.io</a></div></article>
-  </div>
-</section>
 
-<section id="certs" class="chip"><p class="section-index">05 / CERTS</p>
+
+<section id="certs" class="chip">
 <h2>Certifications</h2>
   <div class="grid3">
     <article class="box rv"><span class="tag">2023</span><h3>Harvard HMCSF Young Leadership Program</h3><p>Completed the Harvard leadership program.</p></article>
@@ -112,7 +113,7 @@
   </div>
 </section>
 
-<section id="awards" class="chip"><p class="section-index">06 / AWARDS</p>
+<section id="awards" class="chip">
 <h2>Awards and activities</h2>
   <ul class="aws">
     <li class="aw rv"><div><b>3rd place (regional)</b><span>Hack Club Haven 2026 · Butt Bounce: Rooftop Rush</span><br><a class="lnk certificate-link" href="assets/hack-club-haven-2026.png" target="_blank" rel="noopener" style="display:none">View certificate</a></div></li>
@@ -133,7 +134,7 @@
   </ul>
 </section>
 
-<section id="contact" class="chip"><p class="section-index">07 / CONTACT</p>
+<section id="contact" class="chip">
 <h2>Let's talk co-op</h2>
   <p class="big rv">I'm looking for a Summer 2027 co-op. The best way to reach me is email.</p>
   <div class="rows">
@@ -146,7 +147,15 @@
 </main>
 
 <footer>© 2026 Vraj Bhavesh Khatri. Built in Waterloo.</footer>
-<script src="script.js" type="module"></script>
+<script>
+const nav=document.querySelector('nav'), links=[...nav.querySelectorAll('a')];
+const destinations=links.map(a=>document.querySelector(a.hash)).sort((a,b)=>a.offsetTop-b.offsetTop);
+function highlight(){
+ const current=innerHeight+scrollY>=document.documentElement.scrollHeight-2?destinations.at(-1):destinations.filter(el=>el.getBoundingClientRect().top<=Math.max(125,nav.offsetHeight+60)).pop()||destinations[0];
+ for(const a of links) if(a.hash==='#'+current.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
+}
+addEventListener('scroll',highlight,{passive:true});addEventListener('resize',highlight);highlight();
+</script>
 <script>
  // Only show the certificate links after the actual image has been added.
  (() => {
