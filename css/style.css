@@ -204,6 +204,10 @@ main{display:block}
 .project--flip .project__head{grid-column:1/6}
 .project--flip .project__text{grid-column:7/13;grid-row:1/3}
 
+.mini-cert{max-width:240px;margin-top:16px}
+.mini-cert a{display:block;box-shadow:0 24px 40px -28px var(--shadow)}
+.mini-cert figcaption{margin-top:8px;font:400 12px/1.5 var(--mono);color:var(--muted)}
+
 /* ---------- about ---------- */
 .portrait{grid-column:10/13;grid-row:2;align-self:start}
 .portrait img{width:100%;height:auto}
