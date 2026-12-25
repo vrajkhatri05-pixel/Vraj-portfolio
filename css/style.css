@@ -199,6 +199,8 @@ main{display:block}
 :root[data-theme=dark] .cert img{filter:brightness(.9)}
 .cert a:hover img{transform:scale(1.03)}
 .cert figcaption{margin-top:12px;font:400 12px/1.5 var(--mono);color:var(--muted)}
+.cert video{display:block;width:100%;height:auto;aspect-ratio:750/318;background:#000;box-shadow:0 1px 0 var(--rule),0 24px 40px -28px var(--shadow)}
+.cert--video{grid-column:1/7}
 .project--flip .project__head{grid-column:1/6}
 .project--flip .project__text{grid-column:7/13;grid-row:1/3}
 

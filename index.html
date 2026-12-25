@@ -115,7 +115,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'
     <h2 id="work-h">Work</h2>
   </header>
 
-  <article class="project">
+  <article class="project project--flip">
     <div class="project__head reveal">
       <p class="label">ECE 198 · Team GMI</p>
       <h3>Healthcare Wristband</h3>
@@ -130,6 +130,14 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'
       </ul>
       <a class="text-link" href="https://github.com/ethereality-v/healthcare_wristband" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
     </div>
+
+    <figure class="cert cert--video reveal">
+      <video controls playsinline preload="none" width="750" height="318" poster="assets/wristband-poster.webp">
+        <source src="assets/wristband-demo.mp4" type="video/mp4">
+        Your browser can’t play this video. <a href="assets/wristband-demo.mp4">Download it</a>.
+      </video>
+      <figcaption>Project walkthrough, about 3 minutes. Captions are built into the video.</figcaption>
+    </figure>
 
     <figure class="scope reveal" id="scope">
       <div class="scope__count" aria-hidden="true"><span id="scope-n">0</span><small>reps counted</small></div>
